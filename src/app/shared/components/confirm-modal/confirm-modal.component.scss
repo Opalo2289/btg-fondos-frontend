@@ -1,0 +1,61 @@
+@use '../../../../styles/variables' as *;
+@use '../../../../styles/mixins' as *;
+
+.modal-overlay {
+  @include overlay;
+  @include flex-center;
+  animation: fadeIn 0.2s ease-out;
+}
+
+.modal {
+  @include card;
+  width: 90%;
+  max-width: 420px;
+  padding: $spacing-xl;
+  animation: slideUp 0.2s ease-out;
+
+  &__content {
+    margin-bottom: $spacing-xl;
+  }
+
+  &__message {
+    font-size: $font-size-base;
+    color: $color-text-primary;
+    line-height: $line-height-relaxed;
+  }
+
+  &__actions {
+    @include flex-between;
+    gap: $spacing-md;
+  }
+
+  &__btn {
+    @include button-base;
+    flex: 1;
+    min-height: 44px;
+
+    &--cancel {
+      @include button-secondary;
+    }
+
+    &--confirm {
+      @include button-primary;
+    }
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

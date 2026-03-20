@@ -1,0 +1,10 @@
+<div class="skeleton-grid">
+  @for (row of rowsArray; track $index) {
+    <div class="skeleton-card">
+      @for (col of columnsArray; track $index) {
+        <div class="skeleton-line" [class.skeleton-line--title]="$index === 0"></div>
+      }
+      <div class="skeleton-btn"></div>
+    </div>
+  }
+</div>

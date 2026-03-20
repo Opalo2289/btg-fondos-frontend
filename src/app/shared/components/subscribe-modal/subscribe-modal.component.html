@@ -1,0 +1,57 @@
+@if (isOpen && fund) {
+  <div class="modal-overlay" (click)="onOverlayClick($event)" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal">
+      <div class="modal__header">
+        <h3 class="modal__title" id="modal-title">Suscribirse al fondo</h3>
+      </div>
+
+      <div class="modal__body">
+        <div class="fund-info">
+          <span class="fund-info__category" [class.fund-info__category--fic]="fund.category === 'FIC'">
+            {{ fund.category }}
+          </span>
+          <p class="fund-info__name">{{ fund.name }}</p>
+          <p class="fund-info__amount">
+            Monto a invertir: <strong>{{ formatAmount(fund.minimumAmount) }}</strong>
+          </p>
+        </div>
+
+        <div class="notification-group">
+          <p class="notification-group__label">Método de notificación</p>
+          <div class="notification-group__options">
+            <label class="radio-option" [class.radio-option--selected]="notificationMethod === 'email'">
+              <input
+                type="radio"
+                name="notificationMethod"
+                value="email"
+                [(ngModel)]="notificationMethod"
+                class="radio-option__input" />
+              <span class="radio-option__icon">✉️</span>
+              <span class="radio-option__text">Email</span>
+            </label>
+
+            <label class="radio-option" [class.radio-option--selected]="notificationMethod === 'sms'">
+              <input
+                type="radio"
+                name="notificationMethod"
+                value="sms"
+                [(ngModel)]="notificationMethod"
+                class="radio-option__input" />
+              <span class="radio-option__icon">📱</span>
+              <span class="radio-option__text">SMS</span>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal__actions">
+        <button type="button" class="modal__btn modal__btn--cancel" (click)="onCancel()">
+          Cancelar
+        </button>
+        <button type="button" class="modal__btn modal__btn--confirm" (click)="onConfirm()">
+          Confirmar suscripción
+        </button>
+      </div>
+    </div>
+  </div>
+}

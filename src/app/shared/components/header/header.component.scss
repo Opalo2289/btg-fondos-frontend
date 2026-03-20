@@ -1,0 +1,72 @@
+@use '../../../../styles/variables' as *;
+@use '../../../../styles/mixins' as *;
+
+.header {
+  @include flex-between;
+  height: 72px;
+  background-color: $color-btg-blue;
+  padding: 0 $spacing-xl;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+
+  @include mobile {
+    padding: 0 $spacing-md;
+  }
+
+  &__brand {
+    @include flex-start;
+  }
+
+  &__logo {
+    @include flex-start;
+    gap: $spacing-sm;
+    text-decoration: none;
+    color: $color-text-light;
+    transition: opacity $transition-fast;
+
+    &:hover {
+      opacity: 0.85;
+    }
+  }
+
+  &__icon {
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+  }
+
+  &__title {
+    font-size: $font-size-xl;
+    font-weight: $font-weight-bold;
+    color: $color-text-light;
+    letter-spacing: 0.3px;
+
+    @include mobile {
+      font-size: $font-size-base;
+    }
+  }
+
+  &__nav {
+    @include flex-start;
+    gap: $spacing-md;
+  }
+
+  &__nav-link {
+    font-size: $font-size-sm;
+    font-weight: $font-weight-medium;
+    color: rgba(255, 255, 255, 0.8);
+    text-decoration: none;
+    padding: $spacing-xs $spacing-sm;
+    border-radius: $border-radius-sm;
+    transition: all $transition-fast;
+
+    &:hover {
+      color: $color-text-light;
+      background-color: rgba(255, 255, 255, 0.1);
+    }
+
+    &--active {
+      color: $color-primary;
+      font-weight: $font-weight-semibold;
+    }
+  }
+}

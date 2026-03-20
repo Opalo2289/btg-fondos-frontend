@@ -1,0 +1,27 @@
+<header class="header">
+  <div class="header__brand">
+    <a routerLink="/fondos" class="header__logo">
+      <svg class="header__icon" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <circle cx="16" cy="16" r="14" fill="#FFD700"/>
+        <path d="M10 20V13l6-4 6 4v7" stroke="#003082" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M13 20v-4h6v4" stroke="#003082" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M8 20h16" stroke="#003082" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+      <span class="header__title">BTG Pactual</span>
+    </a>
+  </div>
+  <nav class="header__nav" aria-label="Navegación principal">
+    <a
+      routerLink="/fondos"
+      routerLinkActive="header__nav-link--active"
+      class="header__nav-link">
+      Fondos
+    </a>
+    <a
+      routerLink="/historial"
+      routerLinkActive="header__nav-link--active"
+      class="header__nav-link">
+      Historial
+    </a>
+  </nav>
+</header>

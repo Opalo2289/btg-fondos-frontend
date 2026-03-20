@@ -1,0 +1,159 @@
+@use '../../../../styles/variables' as *;
+@use '../../../../styles/mixins' as *;
+
+.modal-overlay {
+  @include overlay;
+  @include flex-center;
+  animation: fadeIn 0.2s ease-out;
+}
+
+.modal {
+  @include card;
+  width: 90%;
+  max-width: 460px;
+  animation: slideUp 0.2s ease-out;
+  overflow: hidden;
+
+  &__header {
+    background-color: $color-btg-blue;
+    padding: $spacing-lg $spacing-xl;
+  }
+
+  &__title {
+    font-size: $font-size-lg;
+    font-weight: $font-weight-semibold;
+    color: $color-text-light;
+    margin-bottom: 0;
+  }
+
+  &__body {
+    padding: $spacing-xl;
+    display: flex;
+    flex-direction: column;
+    gap: $spacing-lg;
+  }
+
+  &__actions {
+    @include flex-between;
+    gap: $spacing-md;
+    padding: $spacing-md $spacing-xl $spacing-xl;
+  }
+
+  &__btn {
+    @include button-base;
+    flex: 1;
+    min-height: 44px;
+
+    &--cancel {
+      @include button-secondary;
+    }
+
+    &--confirm {
+      @include button-primary;
+    }
+  }
+}
+
+.fund-info {
+  background-color: $color-btg-blue-light;
+  border-radius: $border-radius-md;
+  padding: $spacing-md;
+
+  &__category {
+    display: inline-block;
+    font-size: $font-size-xs;
+    font-weight: $font-weight-bold;
+    color: $color-btg-blue;
+    background-color: rgba($color-btg-blue, 0.15);
+    border-radius: $border-radius-sm;
+    padding: 2px $spacing-sm;
+    margin-bottom: $spacing-sm;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+
+    &--fic {
+      color: $color-warning;
+      background-color: rgba($color-warning, 0.12);
+    }
+  }
+
+  &__name {
+    font-size: $font-size-sm;
+    font-weight: $font-weight-semibold;
+    color: $color-text-primary;
+    margin-bottom: $spacing-sm;
+    word-break: break-word;
+  }
+
+  &__amount {
+    font-size: $font-size-sm;
+    color: $color-text-secondary;
+    margin-bottom: 0;
+
+    strong {
+      color: $color-btg-blue;
+      font-weight: $font-weight-semibold;
+    }
+  }
+}
+
+.notification-group {
+  &__label {
+    font-size: $font-size-sm;
+    font-weight: $font-weight-medium;
+    color: $color-text-primary;
+    margin-bottom: $spacing-sm;
+  }
+
+  &__options {
+    display: flex;
+    gap: $spacing-md;
+  }
+}
+
+.radio-option {
+  @include flex-center;
+  flex-direction: column;
+  gap: $spacing-xs;
+  flex: 1;
+  padding: $spacing-md;
+  border: 2px solid $color-border;
+  border-radius: $border-radius-md;
+  cursor: pointer;
+  transition: all $transition-fast;
+
+  &--selected {
+    border-color: $color-btg-blue;
+    background-color: $color-btg-blue-light;
+  }
+
+  &__input {
+    display: none;
+  }
+
+  &__icon {
+    font-size: $font-size-xl;
+  }
+
+  &__text {
+    font-size: $font-size-sm;
+    font-weight: $font-weight-medium;
+    color: $color-text-primary;
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

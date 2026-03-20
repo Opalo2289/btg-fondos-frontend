@@ -1,0 +1,37 @@
+@use '../../../../styles/variables' as *;
+@use '../../../../styles/mixins' as *;
+
+.skeleton-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: $spacing-lg;
+}
+
+.skeleton-card {
+  @include card;
+  padding: $spacing-lg;
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-sm;
+}
+
+.skeleton-line {
+  @include skeleton-animation;
+  height: 16px;
+  border-radius: $border-radius-sm;
+  width: 80%;
+
+  &--title {
+    height: 20px;
+    width: 60%;
+    margin-bottom: $spacing-xs;
+  }
+}
+
+.skeleton-btn {
+  @include skeleton-animation;
+  height: 38px;
+  border-radius: $border-radius-sm;
+  width: 100%;
+  margin-top: $spacing-sm;
+}

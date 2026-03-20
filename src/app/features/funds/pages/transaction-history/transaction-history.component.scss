@@ -1,0 +1,217 @@
+@use '../../../../../styles/variables' as *;
+@use '../../../../../styles/mixins' as *;
+
+.history {
+  max-width: $container-max-width;
+  margin: 0 auto;
+
+  &__header {
+    @include flex-between;
+    margin-bottom: $spacing-xl;
+    flex-wrap: wrap;
+    gap: $spacing-md;
+  }
+
+  &__title {
+    font-size: $font-size-2xl;
+    font-weight: $font-weight-bold;
+    color: $color-text-primary;
+    margin-bottom: $spacing-xs;
+  }
+
+  &__subtitle {
+    font-size: $font-size-sm;
+    color: $color-text-secondary;
+    margin-bottom: 0;
+  }
+
+  &__back-btn {
+    @include button-secondary;
+    font-size: $font-size-sm;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+}
+
+// ── Summary grid ──────────────────────────────────────────
+.summary-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: $spacing-md;
+  margin-bottom: $spacing-xl;
+}
+
+.summary-card {
+  @include card;
+  padding: $spacing-lg;
+  text-align: center;
+  border-top: 4px solid;
+
+  &--blue  { border-top-color: $color-btg-blue; }
+  &--green { border-top-color: $color-success; }
+  &--red   { border-top-color: $color-error; }
+  &--gold  { border-top-color: $color-primary; }
+
+  &__label {
+    font-size: $font-size-xs;
+    color: $color-text-muted;
+    font-weight: $font-weight-medium;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: $spacing-xs;
+  }
+
+  &__value {
+    font-size: $font-size-2xl;
+    font-weight: $font-weight-bold;
+    color: $color-text-primary;
+    margin-bottom: 0;
+
+    &--sm {
+      font-size: $font-size-base;
+    }
+  }
+}
+
+// ── Empty state ───────────────────────────────────────────
+.empty-state {
+  @include card;
+  @include flex-center;
+  flex-direction: column;
+  padding: $spacing-2xl;
+  text-align: center;
+  gap: $spacing-md;
+
+  &__icon {
+    font-size: 3rem;
+  }
+
+  &__title {
+    font-size: $font-size-xl;
+    font-weight: $font-weight-semibold;
+    color: $color-text-primary;
+    margin-bottom: 0;
+  }
+
+  &__text {
+    font-size: $font-size-sm;
+    color: $color-text-secondary;
+    margin-bottom: 0;
+    line-height: $line-height-relaxed;
+
+    a {
+      color: $color-btg-blue;
+      font-weight: $font-weight-medium;
+
+      &:hover {
+        text-decoration: underline;
+      }
+    }
+  }
+}
+
+// ── Transaction list ──────────────────────────────────────
+.transactions-list {
+  @include card;
+  overflow: hidden;
+}
+
+.transaction-item {
+  @include flex-start;
+  gap: $spacing-md;
+  padding: $spacing-md $spacing-lg;
+  border-bottom: 1px solid $color-border;
+  transition: background-color $transition-fast;
+
+  &:last-child {
+    border-bottom: none;
+  }
+
+  &:hover {
+    background-color: $color-bg-hover;
+  }
+
+  &__indicator {
+    width: 36px;
+    height: 36px;
+    border-radius: $border-radius-full;
+    @include flex-center;
+    font-size: $font-size-lg;
+    font-weight: $font-weight-bold;
+    flex-shrink: 0;
+  }
+
+  &--subscription &__indicator {
+    background-color: $color-success-light;
+    color: $color-success;
+  }
+
+  &--cancellation &__indicator {
+    background-color: $color-error-light;
+    color: $color-error;
+  }
+
+  &__body {
+    flex: 1;
+    min-width: 0;
+  }
+
+  &__top {
+    @include flex-between;
+    gap: $spacing-sm;
+    flex-wrap: wrap;
+    margin-bottom: 2px;
+  }
+
+  &__fund {
+    font-size: $font-size-sm;
+    font-weight: $font-weight-semibold;
+    color: $color-text-primary;
+    margin-bottom: 0;
+    @include text-truncate;
+    flex: 1;
+  }
+
+  &__type {
+    font-size: $font-size-xs;
+    font-weight: $font-weight-semibold;
+    color: $color-success;
+    background-color: $color-success-light;
+    border-radius: $border-radius-sm;
+    padding: 2px $spacing-sm;
+    white-space: nowrap;
+
+    &--cancellation {
+      color: $color-error;
+      background-color: $color-error-light;
+    }
+  }
+
+  &__bottom {
+    @include flex-start;
+    gap: $spacing-md;
+    flex-wrap: wrap;
+  }
+
+  &__date {
+    font-size: $font-size-xs;
+    color: $color-text-muted;
+  }
+
+  &__notification {
+    font-size: $font-size-xs;
+    color: $color-text-secondary;
+  }
+
+  &__amount {
+    font-size: $font-size-base;
+    font-weight: $font-weight-bold;
+    color: $color-error;
+    white-space: nowrap;
+    flex-shrink: 0;
+
+    &--negative {
+      color: $color-success;
+    }
+  }
+}

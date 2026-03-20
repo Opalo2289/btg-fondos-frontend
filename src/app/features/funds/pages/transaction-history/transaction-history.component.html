@@ -1,0 +1,85 @@
+<div class="history">
+
+  <div class="history__header">
+    <div>
+      <h2 class="history__title">Historial de transacciones</h2>
+      <p class="history__subtitle">Registro de todas tus suscripciones y cancelaciones</p>
+    </div>
+    <a routerLink="/fondos" class="history__back-btn">← Volver a fondos</a>
+  </div>
+
+  <!-- Summary cards -->
+  @if (transactions().length > 0) {
+    <div class="summary-grid">
+      <div class="summary-card summary-card--blue">
+        <p class="summary-card__label">Total transacciones</p>
+        <p class="summary-card__value">{{ transactions().length }}</p>
+      </div>
+      <div class="summary-card summary-card--green">
+        <p class="summary-card__label">Suscripciones</p>
+        <p class="summary-card__value">{{ subscriptionsCount() }}</p>
+      </div>
+      <div class="summary-card summary-card--red">
+        <p class="summary-card__label">Cancelaciones</p>
+        <p class="summary-card__value">{{ cancellationsCount() }}</p>
+      </div>
+      <div class="summary-card summary-card--gold">
+        <p class="summary-card__label">Total invertido</p>
+        <p class="summary-card__value summary-card__value--sm">{{ formatAmount(totalInvested()) }}</p>
+      </div>
+    </div>
+  }
+
+  <!-- Transactions list -->
+  @if (transactions().length === 0) {
+    <div class="empty-state">
+      <div class="empty-state__icon" aria-hidden="true">📋</div>
+      <h3 class="empty-state__title">Sin transacciones</h3>
+      <p class="empty-state__text">
+        Aún no has realizado ninguna suscripción ni cancelación.<br>
+        <a routerLink="/fondos">Explora los fondos disponibles</a> para empezar.
+      </p>
+    </div>
+  } @else {
+    <div class="transactions-list">
+      @for (transaction of transactions(); track trackByTransaction($index, transaction)) {
+        <div
+          class="transaction-item"
+          [class.transaction-item--subscription]="transaction.type === 'subscription'"
+          [class.transaction-item--cancellation]="transaction.type === 'cancellation'">
+
+          <div class="transaction-item__indicator" aria-hidden="true">
+            {{ transaction.type === 'subscription' ? '↑' : '↓' }}
+          </div>
+
+          <div class="transaction-item__body">
+            <div class="transaction-item__top">
+              <p class="transaction-item__fund">{{ transaction.fundName }}</p>
+              <span
+                class="transaction-item__type"
+                [class.transaction-item__type--cancellation]="transaction.type === 'cancellation'">
+                {{ transaction.type === 'subscription' ? 'Suscripción' : 'Cancelación' }}
+              </span>
+            </div>
+            <div class="transaction-item__bottom">
+              <span class="transaction-item__date">{{ formatDate(transaction.date) }}</span>
+              @if (transaction.notificationMethod) {
+                <span class="transaction-item__notification">
+                  {{ transaction.notificationMethod === 'email' ? '✉️ Email' : '📱 SMS' }}
+                </span>
+              }
+            </div>
+          </div>
+
+          <div
+            class="transaction-item__amount"
+            [class.transaction-item__amount--negative]="transaction.type === 'cancellation'">
+            {{ transaction.type === 'subscription' ? '-' : '+' }}{{ formatAmount(transaction.amount) }}
+          </div>
+
+        </div>
+      }
+    </div>
+  }
+
+</div>

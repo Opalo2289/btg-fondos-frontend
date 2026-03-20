@@ -1,0 +1,117 @@
+<div class="funds-list">
+
+  <!-- Balance card -->
+  <section class="balance-section">
+    <div class="balance-card">
+      <div class="balance-card__info">
+        <p class="balance-card__label">Saldo disponible</p>
+        <p class="balance-card__amount">{{ formatAmount(balance()) }}</p>
+      </div>
+      <div class="balance-card__icon" aria-hidden="true">
+        <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="24" cy="24" r="20" fill="rgba(255,215,0,0.2)"/>
+          <text x="24" y="32" text-anchor="middle" font-size="22" fill="#FFD700">$</text>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- Alerts -->
+  @if (errorMessage()) {
+    <div class="alert alert--error" role="alert">
+      <span class="alert__icon">⚠️</span>
+      <p class="alert__text">{{ errorMessage() }}</p>
+      <button class="alert__close" (click)="dismissError()" aria-label="Cerrar">✕</button>
+    </div>
+  }
+
+  @if (successMessage()) {
+    <div class="alert alert--success" role="status">
+      <span class="alert__icon">✅</span>
+      <p class="alert__text">{{ successMessage() }}</p>
+      <button class="alert__close" (click)="dismissSuccess()" aria-label="Cerrar">✕</button>
+    </div>
+  }
+
+  <!-- Funds grid -->
+  <section class="funds-section">
+    <h2 class="funds-section__title">Fondos disponibles</h2>
+    <p class="funds-section__subtitle">Selecciona un fondo para suscribirte. Saldo inicial: COP $500.000</p>
+
+    @if (isLoading()) {
+      <app-skeleton-loader [rows]="5" [columns]="3"></app-skeleton-loader>
+    } @else {
+      <div class="funds-grid">
+        @for (fund of funds; track fund.id) {
+          <article
+            class="fund-card"
+            [class.fund-card--subscribed]="isSubscribed(fund.id)"
+            [class.fund-card--insufficient]="!isSubscribed(fund.id) && balance() < fund.minimumAmount">
+
+            <div class="fund-card__header">
+              <span
+                class="fund-card__category"
+                [class.fund-card__category--fic]="fund.category === 'FIC'">
+                {{ fund.category }}
+              </span>
+              @if (isSubscribed(fund.id)) {
+                <span class="fund-card__badge">Suscrito</span>
+              }
+            </div>
+
+            <h3 class="fund-card__name">{{ fund.name }}</h3>
+
+            <p class="fund-card__amount">
+              Monto mínimo
+              <strong>{{ formatAmount(fund.minimumAmount) }}</strong>
+            </p>
+
+            @if (!isSubscribed(fund.id) && balance() < fund.minimumAmount) {
+              <p class="fund-card__warning">Saldo insuficiente</p>
+            }
+
+            <div class="fund-card__actions">
+              @if (!isSubscribed(fund.id)) {
+                <button
+                  class="fund-card__btn fund-card__btn--subscribe"
+                  [disabled]="balance() < fund.minimumAmount"
+                  (click)="openSubscribeModal(fund)"
+                  [attr.aria-label]="'Suscribirse al fondo ' + fund.name">
+                  Suscribirse
+                </button>
+              } @else {
+                <button
+                  class="fund-card__btn fund-card__btn--cancel"
+                  (click)="openCancelModal(fund)"
+                  [attr.aria-label]="'Cancelar suscripción al fondo ' + fund.name">
+                  Cancelar suscripción
+                </button>
+              }
+            </div>
+
+          </article>
+        }
+      </div>
+    }
+  </section>
+
+</div>
+
+<!-- Subscribe modal -->
+<app-subscribe-modal
+  [isOpen]="selectedFundForSubscribe() !== null"
+  [fund]="selectedFundForSubscribe()"
+  (confirm)="confirmSubscription($event)"
+  (cancel)="closeSubscribeModal()">
+</app-subscribe-modal>
+
+<!-- Cancel confirmation modal -->
+<app-confirm-modal
+  [isOpen]="selectedFundForCancel() !== null"
+  title="Cancelar suscripción"
+  [message]="selectedFundForCancel() ? '¿Deseas cancelar tu participación en el fondo ' + selectedFundForCancel()!.name + '? Se reintegrarán ' + formatAmount(selectedFundForCancel()!.minimumAmount) + ' a tu saldo.' : ''"
+  confirmText="Sí, cancelar"
+  cancelText="No, volver"
+  (confirm)="confirmCancel()"
+  (cancel)="closeCancelModal()">
+</app-confirm-modal>

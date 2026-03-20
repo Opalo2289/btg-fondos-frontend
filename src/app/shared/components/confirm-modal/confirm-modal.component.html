@@ -1,0 +1,23 @@
+@if (isOpen) {
+  <div class="modal-overlay" (click)="onOverlayClick($event)" role="dialog" aria-modal="true">
+    <div class="modal">
+      <div class="modal__content">
+        <p class="modal__message">{{ message }}</p>
+      </div>
+      <div class="modal__actions">
+        <button
+          type="button"
+          class="modal__btn modal__btn--cancel"
+          (click)="onCancel()">
+          {{ cancelText }}
+        </button>
+        <button
+          type="button"
+          class="modal__btn modal__btn--confirm"
+          (click)="onConfirm()">
+          {{ confirmText }}
+        </button>
+      </div>
+    </div>
+  </div>
+}
